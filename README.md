@@ -2,16 +2,19 @@
 
 `ldl` makes a new native **Letta Code local-backend** agent from a Letta Cloud agent. It reads Cloud data through the individual endpoints, then builds the local files directly. It does not use agent-file export/import or write to Cloud.
 
-## Try it locally
+## Quick start
 
 Requires Node.js 20.12+, Git, and a Letta Code build with the native local backend and v2 transcript support. This is **not** an importer for a self-hosted Letta API server or its database.
 
 ```sh
-npm ci
-npx --yes --package . -- ldl
+npx --yes --package github:4shub/ldl -- ldl
 ```
 
-The TUI asks for a masked API key, lets you search for an agent, confirms the destination, then prints the command to open the copy. `--storage-dir` overrides `LETTA_LOCAL_BACKEND_DIR` and `~/.letta/lc-local-backend`. Each run creates a new agent ID. This package has not been published to npm.
+No checkout or global install needed. This runs the CLI from GitHub while `@4shub/ldl` is not yet available on the public npm registry.
+
+1. Enter your Letta Cloud API key at the masked prompt.
+2. Search for an agent and confirm the destination. By default, `ldl` uses `$LETTA_LOCAL_BACKEND_DIR` if set, or `~/.letta/lc-local-backend`. Pass `--storage-dir <path>` to override it.
+3. Run the command printed by `ldl` to open the new agent in Letta Code. Each download creates a new local agent ID without replacing the source.
 
 ## What's copied
 
@@ -27,6 +30,7 @@ The key is never saved by `ldl`. The exported content itself may be sensitive: k
 
 ```sh
 npm ci
+npx --yes --package . -- ldl --help
 npm test
 npm pack --dry-run
 ```
